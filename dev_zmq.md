@@ -13,4 +13,5 @@ Description of the zmq Client API
 | Name | Parameters | Description|
 |------|------------|------------|
 |SET_TIMEOUT|INT    |Sets the BioTracker send/receive timeout to INT seconds|
+|READY|             |Notifies the BioTracker that the client is ready to receive data|
 
