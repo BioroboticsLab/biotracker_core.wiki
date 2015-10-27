@@ -25,4 +25,5 @@ The following Elements can be attached to the string in any order:
 | QPainter p* | Parameters | Example|
 |-------------|------------|--------|
 |p->setBrush|b(r,g,b,a)|"b(255,255,128,128)"|
-|p->setPen|b(r,g,b,a)|"b(255,200,2,255)"|
+|p->setPen|p(r,g,b,a)|"p(255,200,2,255)"|
+|p->drawRect|r(x,y,w,h)|"r(15,10,100,120)"|
