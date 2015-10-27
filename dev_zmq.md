@@ -9,3 +9,7 @@ We will use zmq on top of **TCP** as it seems to be the most portable one across
 
 ### zmq Client API
 Description of the zmq Client API
+
+`
+SET_TIMEOUT: [INT] // set the biotracker timeout for send/receive to [INT] ms 
+`
