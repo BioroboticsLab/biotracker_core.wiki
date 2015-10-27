@@ -22,6 +22,6 @@ The PAINT_OVERLAY_STRING is a very easy and simple representation of the QPainte
 ##### Possible Elements
 The following Elements can be attached to the string in any order:
 | QPainter p* | Parameters | Example|
-|------|------------|------------|
+|-------------|------------|--------|
 |p->setBrush|b(r,g,b,a)|"b(255,255,128,128)"|
 |p->setPen|b(r,g,b,a)|"b(255,200,2,255)"|
