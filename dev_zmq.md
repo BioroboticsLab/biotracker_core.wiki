@@ -12,8 +12,17 @@ Description of the zmq Client API
 
 | Name | Parameters | Description|
 |------|------------|------------|
-|SET_TIMEOUT|int   |Sets the BioTracker send/receive timeout to INT seconds|
+|SET_TIMEOUT|INT    |Sets the BioTracker send/receive timeout to INT seconds|
 |READY|             |Notifies the BioTracker that the client is ready to receive data|
-|PAINTER_SETBRUSH|(uint8,uint8,uint8,uint8)|Sets the brush of the QPainter|
-|PAINTER_SETPEN|(uint8,uint8,uint8,uint8)|Sets the pen of the QPainter|
-|PAINTER_DRAW_RECT|(int,int,int,int)|Draws a rect with the QPainter, (x,y,w,h)|
+|PAINT_OVERLAY|PAINT_OVERLAY_STRING|Tells the biotracker to paint the specified overlay|
+
+
+##### PAINT_OVERLAY_STRING
+The PAINT_OVERLAY_STRING is a very easy and simple representation of the QPainter calls ordered by time. The tracking client virtually batches all "draws" on the QPainter and sends the resulting string to the BioTracker where the Message will be converted into real QPainter calls. The single Paint Elements are separated by a ";" symbol.
+##### Possible Elements
+The following Elements can be attached to the string in any order:
+
+| QPainter p* | Parameters | Example|
+|-------------|------------|--------|
+|p->setBrush|b(r,g,b,a)|"b(255,255,128,128)"|
+|p->setPen|b(r,g,b,a)|"b(255,200,2,255)"|
