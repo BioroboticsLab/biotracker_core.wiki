@@ -12,7 +12,8 @@ Description of the zmq Client API
 
 | Name | Parameters | Description|
 |------|------------|------------|
-|SET_TIMEOUT|INT    |Sets the BioTracker send/receive timeout to INT seconds|
+|SET_TIMEOUT|int   |Sets the BioTracker send/receive timeout to INT seconds|
 |READY|             |Notifies the BioTracker that the client is ready to receive data|
 |PAINTER_SETBRUSH|(uint8,uint8,uint8,uint8)|Sets the brush of the QPainter|
 |PAINTER_SETPEN|(uint8,uint8,uint8,uint8)|Sets the pen of the QPainter|
+|PAINTER_DRAW_RECT|(int,int,int,int)|Draws a rect with the QPainter, (x,y,w,h)|
