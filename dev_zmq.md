@@ -18,9 +18,11 @@ Description of the zmq Client API (Will be replaced by Protobuf in near future)
 
 
 ##### Server messages
-Description of message types that can be received from the zmq server
+Description of message types that can be received from the zmq server.
+Payload specifies if the client should wait for an additional payload message or if it can execute right away.
+Handshake specifies if the server waits for a client response or if the call is _asynchronous_
 
-| Name | id | Description | has payload | handshake |
+| Name | id | Description | payload | handshake |
 |------|----|-------------|-------------|-----------|
 |Close | 0 | Shuts down the zmq client|<ul><li>- [ ] </li></ul> |<ul><li>- [ ] </li></ul> |
 |Track | 1 | Next function will track data |<ul><li>- [x] </li></ul>|<ul><li>- [x] </li></ul> |
