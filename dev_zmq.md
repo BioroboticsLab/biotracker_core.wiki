@@ -19,10 +19,11 @@ Description of the zmq Client API (Will be replaced by Protobuf in near future)
 
 ##### Server messages
 Description of message types that can be received by the zmq server
+
 | Name | id | Description | has payload |
 |------|----|-------------|-------------|
 |Close | 0 | Shuts down the zmq client|- [] |
-|Track | 1 | 
+|Track | 1 | Next function will track data |- [] |
 
 ##### PAINT_OVERLAY_STRING
 The PAINT_OVERLAY_STRING is a very easy and simple representation of the QPainter calls ordered by time. The tracking client virtually batches all "draws" on the QPainter and sends the resulting string to the BioTracker where the Message will be converted into real QPainter calls. The single Paint Elements are separated by a ";" symbol.
