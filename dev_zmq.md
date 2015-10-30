@@ -8,7 +8,7 @@ We will use zmq on top of **TCP** as it seems to be the most portable one across
 ![](https://github.com/justayak/biotracker_bachelorarbeit/blob/master/img/zmq_architecture.png?raw=true)
 
 ### zmq Client API
-Description of the zmq Client API
+Description of the zmq Client API (Will be replaced by Protobuf in near future)
 
 | Name | Parameters | Description|
 |------|------------|------------|
