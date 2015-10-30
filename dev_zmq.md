@@ -18,12 +18,17 @@ Description of the zmq Client API (Will be replaced by Protobuf in near future)
 
 
 ##### Server messages
-Description of message types that can be received by the zmq server
+Description of message types that can be received from the zmq server
 
-| Name | id | Description | has payload |
-|------|----|-------------|-------------|
-|Close | 0 | Shuts down the zmq client|<ul><li>- [ ] </li></ul> |
-|Track | 1 | Next function will track data |<ul><li>- [x] </li></ul>|
+| Name | id | Description | has payload | handshake |
+|------|----|-------------|-------------|-----------|
+|Close | 0 | Shuts down the zmq client|<ul><li>- [ ] </li></ul> |<ul><li>- [ ] </li></ul> |
+|Track | 1 | Next function will track data |<ul><li>- [x] </li></ul>|<ul><li>- [x] </li></ul> |
+|Paint | 2 | Paint on the Mat, return Mat to server|<ul><li>- [ ] </li></ul>|<ul><li>- [x] </li></ul> |
+|PaintOverlay | 3 | Paints overlay with "QPainter" |<ul><li>- [ ] </li></ul>|<ul><li>- [x] </li></ul> |
+|mouseMoveEvent | 4 | Mouse infos for the client |<ul><li>- [ ] </li></ul>|<ul><li>- [ ] </li></ul> |
+|mousePressEvent | 5 | Mouse infos for the client |<ul><li>- [ ] </li></ul>|<ul><li>- [ ] </li></ul> |
+|mouseReleaseEvent | 6 | Mouse infos for the client |<ul><li>- [ ] </li></ul>|<ul><li>- [ ] </li></ul> |
 
 ##### PAINT_OVERLAY_STRING
 The PAINT_OVERLAY_STRING is a very easy and simple representation of the QPainter calls ordered by time. The tracking client virtually batches all "draws" on the QPainter and sends the resulting string to the BioTracker where the Message will be converted into real QPainter calls. The single Paint Elements are separated by a ";" symbol.
