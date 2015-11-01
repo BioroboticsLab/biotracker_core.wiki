@@ -1,18 +1,23 @@
 # zmq
-## introduction
+## Introduction
 To simplify the development of new modules in various languages we provide a [zmq](http://zeromq.org/) interface. This interface is linked with some overhead as the data must be serialized, send over the zmq interface, and then deserialized again. It should be used more as a scripting environment rather than a high-performance one. However, the ease of integrating new scripts and technologies makes it an interesting addition for the BioTracker.
 
 We will use zmq on top of **TCP** as it seems to be the most portable one across various operation systems. Furthermore, we will [PAIR](http://learning-0mq-with-pyzmq.readthedocs.org/en/latest/pyzmq/patterns/pair.html) the _C++_ biotracker interface with its correlating zmq client (written in any language).
 
-###  architecture
-
+###  Architecture
+The zmq client executes a simple protocol shown in the following picture:
 ![](https://github.com/justayak/biotracker_bachelorarbeit/blob/master/img/zmq_client_loop.png?raw=true)
+The different Message types are described in section _Server messages_.
+The BioTracker acts as a master who delegates messages/tasks to the zmq client who, in turn, acts as a slave.
+The client can be represented as a simple **finite state machine** with the sent messages allowing a transition between states.
+The client does not expect the states in any explicit order; however, certain local data might be set or not set according to previous states which are controlled by the BioTracker server who is responsible to orchestrate the right state transitions.
+
 
 ![](https://github.com/justayak/biotracker_bachelorarbeit/blob/master/img/zmq_architecture.png?raw=true)
 
 
 
-### zmq Client API
+### Zmq Client API
 Description of the zmq Client API (Will be replaced by Protobuf in near future)
 
 | Name | Parameters | Description|
