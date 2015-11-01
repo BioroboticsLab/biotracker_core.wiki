@@ -5,7 +5,12 @@ To simplify the development of new modules in various languages we provide a [zm
 We will use zmq on top of **TCP** as it seems to be the most portable one across various operation systems. Furthermore, we will [PAIR](http://learning-0mq-with-pyzmq.readthedocs.org/en/latest/pyzmq/patterns/pair.html) the _C++_ biotracker interface with its correlating zmq client (written in any language).
 
 ###  architecture
+
+![](https://github.com/justayak/biotracker_bachelorarbeit/blob/master/img/zmq_client_loop.png?raw=true)
+
 ![](https://github.com/justayak/biotracker_bachelorarbeit/blob/master/img/zmq_architecture.png?raw=true)
+
+
 
 ### zmq Client API
 Description of the zmq Client API (Will be replaced by Protobuf in near future)
