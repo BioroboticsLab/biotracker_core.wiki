@@ -5,6 +5,13 @@ To simplify the development of new modules in various languages we provide a [zm
 We will use zmq on top of **TCP** as it seems to be the most portable one across various operation systems. Furthermore, we will [PAIR](http://learning-0mq-with-pyzmq.readthedocs.org/en/latest/pyzmq/patterns/pair.html) the _C++_ biotracker interface with its correlating zmq client (written in any language).
 
 ###  Architecture
+Upon starting the BioTracker application the supporting thread _t2_ is started where the tracking will be executed.
+There, different Trackers (virtual class **TrackingAlgorithm.h**) can be executed.
+The zmq server is build as an implementation of the TrackingAlgorithm virtual class: it can load any zmq related file (see **File definition**) and executes the BioTracker zmq protocol described below.
+At the moment, the BioTracker only allows one tracker to be active at a given time which makes its use for zmq straightforward:  
+Upon selecting the zmq Tracker the BioTracker starts the _PAIR_ed zmq server and executes the given zmq client in a sperate Process.
+The BioTracker then feeds the client with messages until another tracker is selected or the Program shuts down.
+When this happens, the zmq client process is torn down and the zmq server in the BioTracker process is turned off.
 
 ![](https://github.com/justayak/biotracker_bachelorarbeit/blob/master/img/zmq_architecture.png?raw=true)
 
