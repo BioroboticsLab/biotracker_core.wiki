@@ -34,14 +34,14 @@ The various zmq clients are exposed to the BioTracker with a simple text file wi
 
 Example:
 
-`
-    # File: demo.tracker.zmq\n
+```
+    # File: demo.tracker.zmq
     # use python3
     python3
     # execute the script in the same folder as this text document
     client.py
     # Write more comments
-`
+```
 
 ### Zmq Client API
 Description of the zmq Client API (Will be replaced by Protobuf in near future)
