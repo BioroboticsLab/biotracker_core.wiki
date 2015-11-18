@@ -62,8 +62,7 @@ Handshake specifies if the server waits for a client response or if the call is 
 |------|----|-------------|-------------|-----------|
 |Close | 0 | Shuts down the zmq client|<ul><li>- [ ] </li></ul> |<ul><li>- [ ] </li></ul> |
 |Track | 1 | Next function will track data |<ul><li>- [x] </li></ul>|<ul><li>- [x] </li></ul> |
-|Paint | 2 | Paint on the Mat, return Mat to server|<ul><li>- [ ] </li></ul>|<ul><li>- [x] </li></ul> |
-|PaintOverlay | 3 | Paints overlay with "QPainter" |<ul><li>- [ ] </li></ul>|<ul><li>- [x] </li></ul> |
+|Paint | 2 | Paint on the Mat, return Mat to server or paint on Overlay with "QPainter"|<ul><li>- [ ] </li></ul>|<ul><li>- [x] </li></ul> |
 |mouseMoveEvent | 4 | Mouse infos for the client |<ul><li>- [ ] </li></ul>|<ul><li>- [ ] </li></ul> |
 |mousePressEvent | 5 | Mouse infos for the client |<ul><li>- [ ] </li></ul>|<ul><li>- [ ] </li></ul> |
 |mouseReleaseEvent | 6 | Mouse infos for the client |<ul><li>- [ ] </li></ul>|<ul><li>- [ ] </li></ul> |
