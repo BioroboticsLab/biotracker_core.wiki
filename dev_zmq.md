@@ -52,9 +52,7 @@ The settings that the client can send to the server prior to protocol execution:
 
 | Name | Parameters | Description|
 |------|------------|------------|
-|SET_TIMEOUT|INT    |Sets the BioTracker send/receive timeout to INT seconds|
-|READY|             |Notifies the BioTracker that the client is ready to receive data|
-|PAINT_OVERLAY|PAINT_OVERLAY_STRING|Tells the biotracker to paint the specified overlay|
+|timeout|INT    |Sets the BioTracker send/receive timeout to INT seconds|
 
 
 ##### Server messages
