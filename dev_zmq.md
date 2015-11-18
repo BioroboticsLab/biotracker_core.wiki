@@ -10,6 +10,7 @@ There, different Trackers (virtual class **TrackingAlgorithm.h**) can be execute
 The zmq server is build as an implementation of the TrackingAlgorithm virtual class: it can load any zmq related file (see **File definition**) and executes the BioTracker zmq protocol described below.
 At the moment, the BioTracker only allows one tracker to be active at a given time which makes its use for zmq straightforward:  
 Upon selecting the zmq Tracker the BioTracker starts the _PAIR_ed zmq server and executes the given zmq client in a sperate Process.
+Following, the client sends some settings described below to the server to negotiate general behavior.
 The BioTracker then feeds the client with messages until another tracker is selected or the Program shuts down.
 When this happens, the zmq client process is torn down and the zmq server in the BioTracker process is turned off.
 
@@ -45,6 +46,9 @@ Example:
 
 ### Zmq Client API
 Description of the zmq Client API (Will be replaced by Protobuf in near future)
+
+#### Zmq Client Settings
+The settings that the client can send to the server prior to protocol execution:
 
 | Name | Parameters | Description|
 |------|------------|------------|
