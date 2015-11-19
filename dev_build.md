@@ -1,10 +1,10 @@
 Todo: Explain how to build the BioTracker
 
-# Linux
+## Linux
 tbd
 
-# Windows
+## Windows
 tbd
 
-# OSX
+## OSX
 tbd
