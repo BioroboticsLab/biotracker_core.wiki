@@ -55,7 +55,7 @@ To enable the client to detect what kind of function the server wants him to exe
 | 1 | Paint | ID + paint data |
 | 2 | Shutdown | ID |
 
-
+To work with this easily, the server splits the total message into sub messages using ZMQ::SNDMORE. This allows to send multiple messages that can be received and handled one by one while zmq ensures that all message parts will be received and that they will come in order.
 
 #### Zmq Client Settings
 The settings that the client can send to the server prior to protocol execution:
