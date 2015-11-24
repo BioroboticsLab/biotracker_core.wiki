@@ -14,11 +14,8 @@ Following, the client sends some settings described below to the server to negot
 The BioTracker then feeds the client with messages until another tracker is selected or the Program shuts down.
 When this happens, the zmq client process is torn down and the zmq server in the BioTracker process is turned off.
 
-![](https://github.com/justayak/biotracker_bachelorarbeit/blob/master/img/zmq_architecture.png?raw=true)
+![G01](https://github.com/justayak/biotracker_bachelorarbeit/blob/master/img/zmq_architecture.png?raw=true)
 
-
-The zmq client executes a simple protocol shown in the following picture:
-![](https://github.com/justayak/biotracker_bachelorarbeit/blob/master/img/zmq_client_loop.png?raw=true)
 
 The different Message types are described in section _Server messages_.
 The BioTracker acts as a master who delegates messages/tasks to the zmq client who, in turn, acts as a slave.
@@ -45,7 +42,17 @@ Example:
 ```
 
 ### Zmq Client API
-Description of the zmq Client API (Will be replaced by Protobuf in near future)
+Description of the zmq Client API (Will be replaced by Protobuf in near future).
+
+The zmq client executes a simple protocol shown in the following picture:
+![](https://github.com/justayak/biotracker_bachelorarbeit/blob/master/img/zmq_client_loop.png?raw=true)
+To enable the client to detect what kind of function the server wants him to execute and what kind of data to expect a message type is defined:
+
+| id | Function |
+|----|----------|
+| 0 | Track |
+| 1 | Paint |
+| 2 | Shutdown |
 
 #### Zmq Client Settings
 The settings that the client can send to the server prior to protocol execution:
