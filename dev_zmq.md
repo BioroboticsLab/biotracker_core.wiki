@@ -46,13 +46,16 @@ Description of the zmq Client API (Will be replaced by Protobuf in near future).
 
 The zmq client executes a simple protocol shown in the following picture:
 ![](https://github.com/justayak/biotracker_bachelorarbeit/blob/master/img/zmq_client_loop.png?raw=true)
+
 To enable the client to detect what kind of function the server wants him to execute and what kind of data to expect a message type is defined:
 
-| id | Function |
-|----|----------|
-| 0 | Track |
-| 1 | Paint |
-| 2 | Shutdown |
+| id | Function | Message Layout |
+|----|----------|----------------|
+| 0 | Track | ID + matrix description + Raw data |
+| 1 | Paint | ID + paint data |
+| 2 | Shutdown | ID |
+
+
 
 #### Zmq Client Settings
 The settings that the client can send to the server prior to protocol execution:
