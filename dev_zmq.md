@@ -95,4 +95,18 @@ The following Elements can be attached to the string in any order:
 
 ##### TOOLS_WIDGET_STRING
 The TOOLS_WIDGET_STRING gets returned upon requesting the tools widget (id 4).
-After that, changes to the widget in the BioTracker are propagated back to the zmq client via the toolsUpdate event.
+After that, changes to the widget in the BioTracker are propagated back to the zmq client via the toolsUpdate event. Each tool gets assigned a unique id that must be specified by the zmq client.
+
+Callback types:
+| type | id |
+|------|----|
+|Click | 0 |
+|Changed| 1|
+
+##### Possible Elements
+The following Elements can be attached to the string in any order:
+
+| Widget | Parameters | Example | callback interface | callback interface example |
+|--------|------------|---------|--------------------|----------------------------|
+|Text    |t(id,text)     |"t(0,Example:)"| None | None |
+|Button |b(id,text) | "t(1,Click)"| Click,id | "0,1" |
