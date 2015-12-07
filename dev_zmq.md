@@ -98,6 +98,7 @@ The TOOLS_WIDGET_STRING gets returned upon requesting the tools widget (id 4).
 After that, changes to the widget in the BioTracker are propagated back to the zmq client via the toolsUpdate event. Each tool gets assigned a unique id that must be specified by the zmq client.
 
 Callback types:
+
 | type | id |
 |------|----|
 |Click | 0 |
