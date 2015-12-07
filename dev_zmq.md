@@ -54,6 +54,9 @@ To enable the client to detect what kind of function the server wants him to exe
 | 0 | Track | ID + matrix description + Raw data |
 | 1 | Paint | ID + paint data |
 | 2 | Shutdown | ID |
+| 3 | PaintOverlay | ID |
+| 4 | requestTools | ID |
+| 5 | toolsUpdate | ID + Tool id + tool value |
 
 To work with this easily, the server splits the total message into sub messages using ZMQ::SNDMORE. This allows to send multiple messages that can be received and handled one by one while zmq ensures that all message parts will be received and that they will come in order.
 
@@ -89,3 +92,7 @@ The following Elements can be attached to the string in any order:
 |p->setBrush|b(r,g,b,a)|"b(255,255,128,128)"|
 |p->setPen|p(r,g,b,a)|"p(255,200,2,255)"|
 |p->drawRect|r(x,y,w,h)|"r(15,10,100,120)"|
+
+##### TOOLS_WIDGET_STRING
+The TOOLS_WIDGET_STRING gets returned upon requesting the tools widget (id 4).
+After that, changes to the widget in the BioTracker are propagated back to the zmq client via the toolsUpdate event.
