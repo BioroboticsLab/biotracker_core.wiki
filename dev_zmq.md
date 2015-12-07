@@ -111,3 +111,4 @@ The following Elements can be attached to the string in any order:
 |--------|------------|---------|--------------------|----------------------------|
 |Text    |t(id,text)     |"t(0,Example:)"| None | None |
 |Button |b(id,text) | "t(1,Click)"| Click,id | "0,1" |
+|Slider |s(id,text,min,max,default)|"s(2,mySlider,0,255,200)"|Changed,id,value| "1,2,230" |
