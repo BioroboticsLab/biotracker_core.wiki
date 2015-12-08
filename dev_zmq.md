@@ -105,7 +105,7 @@ Callback types:
 |Changed| 1|
 
 ##### Possible Elements
-The following Elements can be attached to the string in any order:
+The following Elements can be attached to the string in any order while the items are separated by the character ';':
 
 | Widget | Parameters | Example | callback interface | callback interface example |
 |--------|------------|---------|--------------------|----------------------------|
