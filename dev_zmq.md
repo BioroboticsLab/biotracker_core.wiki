@@ -41,6 +41,9 @@ Example:
     # Write more comments
 ```
 
+### Zmq Client Settings
+Settings for zmq should be handled in the zmq file.
+
 ### Zmq Client API
 Description of the zmq Client API (Will be replaced by Protobuf in near future).
 
@@ -60,6 +63,8 @@ To enable the client to detect what kind of function the server wants him to exe
 | 4 | requestTools | ID |
 | 5 | toolsUpdate | ID + Tool id + tool value |
 
+To work with this easily, the server splits the total message into sub messages using ZMQ::SNDMORE. This allows to send multiple messages that can be received and handled one by one while zmq ensures that all message parts will be received and that they will come in order.
+
 #### Client messages
 Similarly, the client can communicate with the zmq server.
 This is necessary as the *TrackingAlgorithm* provides some *signales* that execute functions in the BioTracker application.
@@ -68,27 +73,6 @@ This is necessary as the *TrackingAlgorithm* provides some *signales* that execu
 |------|------------|------------|
 |timeout|INT    |Sets the BioTracker send/receive timeout to INT seconds|
 
-To work with this easily, the server splits the total message into sub messages using ZMQ::SNDMORE. This allows to send multiple messages that can be received and handled one by one while zmq ensures that all message parts will be received and that they will come in order.
-
-#### Zmq Client Settings
-Settings for zmq should be handled in the zmq file.
-
-##### Server messages
-Description of message types that can be received from the zmq server.
-Payload specifies if the client should wait for an additional payload message or if it can execute right away.
-Handshake specifies if the server waits for a client response or if the call is _asynchronous_
-
-| Name | id | Description | payload | handshake |
-|------|----|-------------|-------------|-----------|
-|Close | 0 | Shuts down the zmq client|<ul><li>- [ ] </li></ul> |<ul><li>- [ ] </li></ul> |
-|Track | 1 | Next function will track data |<ul><li>- [x] </li></ul>|<ul><li>- [x] </li></ul> |
-|Paint | 2 | Paint on the Mat, return Mat to server or paint on Overlay with "QPainter"|<ul><li>- [ ] </li></ul>|<ul><li>- [x] </li></ul> |
-|mouseMoveEvent | 4 | Mouse infos for the client |<ul><li>- [ ] </li></ul>|<ul><li>- [ ] </li></ul> |
-|mousePressEvent | 5 | Mouse infos for the client |<ul><li>- [ ] </li></ul>|<ul><li>- [ ] </li></ul> |
-|mouseReleaseEvent | 6 | Mouse infos for the client |<ul><li>- [ ] </li></ul>|<ul><li>- [ ] </li></ul> |
-
-##### PAINT_OVERLAY_STRING
-The PAINT_OVERLAY_STRING is a very easy and simple representation of the QPainter calls ordered by time. The tracking client virtually batches all "draws" on the QPainter and sends the resulting string to the BioTracker where the Message will be converted into real QPainter calls. The single Paint Elements are separated by a ";" symbol.
 ##### Possible Elements
 The following Elements can be attached to the string in any order:
 
@@ -109,7 +93,7 @@ Callback types:
 |Click | 0 |
 |Changed| 1|
 
-##### Possible Elements
+###### Possible Elements
 The following Elements can be attached to the string in any order while the items are separated by the character ';':
 
 | Widget | Parameters | Example | callback interface | callback interface example |
