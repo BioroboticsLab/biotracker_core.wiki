@@ -73,7 +73,9 @@ This is necessary as the *TrackingAlgorithm* provides some *signales* that execu
 |------|------------|------------|
 |timeout|INT    |Sets the BioTracker send/receive timeout to INT seconds|
 
-##### Possible Elements
+##### TOOLS_WIDGET_STRING
+The TOOLS_WIDGET_STRING gets returned upon requesting the tools widget (id 4).
+After that, changes to the widget in the BioTracker are propagated back to the zmq client via the toolsUpdate event. Each tool gets assigned a unique id that must be specified by the zmq client.
 The following Elements can be attached to the string in any order:
 
 | QPainter p* | Parameters | Example|
@@ -81,10 +83,6 @@ The following Elements can be attached to the string in any order:
 |p->setBrush|b(r,g,b,a)|"b(255,255,128,128)"|
 |p->setPen|p(r,g,b,a)|"p(255,200,2,255)"|
 |p->drawRect|r(x,y,w,h)|"r(15,10,100,120)"|
-
-##### TOOLS_WIDGET_STRING
-The TOOLS_WIDGET_STRING gets returned upon requesting the tools widget (id 4).
-After that, changes to the widget in the BioTracker are propagated back to the zmq client via the toolsUpdate event. Each tool gets assigned a unique id that must be specified by the zmq client.
 
 Callback types:
 
