@@ -71,9 +71,13 @@ This is necessary as the *TrackingAlgorithm* provides some *signales* that execu
 
 | id | Name | Parameters | Example|
 |----|------|------------|------------|
-| 0  |notifyGUI|(text,msgtype)|"(HelloWorld,0)"|
-| 1  | 
-
+| 0  |notifyGUI|0,text,msgtype|"0,HelloWorld,0"|
+| 1  |update | 1 | "1"|
+| 2  |forceTracking| 2 | "2" |
+| 3  |jumpToFrame|3,int|"3,99"|
+| 4  |pausePlayback|4,bit|"4,0"|
+| 5  |registerViews|tbd| tbd|
+ 
 Message types:
 
 | Message type | Name |
