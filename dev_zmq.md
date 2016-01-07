@@ -69,9 +69,21 @@ To work with this easily, the server splits the total message into sub messages 
 Similarly, the client can communicate with the zmq server.
 This is necessary as the *TrackingAlgorithm* provides some *signales* that execute functions in the BioTracker application.
 
-| Name | Parameters | Description|
-|------|------------|------------|
-|timeout|INT    |Sets the BioTracker send/receive timeout to INT seconds|
+| id | Name | Parameters | Example|
+|----|------|------------|------------|
+| 0  |notifyGUI|(text,msgtype)|"(HelloWorld,0)"|
+| 1  | 
+
+Message types:
+
+| Message type | Name |
+|----|------|
+| 0  |Notification|
+| 1  |Warning|
+| 2  |Fail|
+| 3  |File Open|
+
+This signals are piggybacked on each call that the BioTracker sends to the zmq client.
 
 ##### TOOLS_WIDGET_STRING
 The TOOLS_WIDGET_STRING gets returned upon requesting the tools widget (id 4).
