@@ -22,6 +22,11 @@ The BioTracker acts as a master who delegates messages/tasks to the zmq client w
 The client can be represented as a simple **finite state machine** with the sent messages allowing a transition between states.
 The client does not expect the states in any explicit order; however, certain local data might be set or not set according to previous states which are controlled by the BioTracker server who is responsible to orchestrate the right state transitions.
 
+#### Signal loop
+
+To manage signals (e.g. for using as a progress bar) during client execution the BioTracker runs a loop that reads all signals and directly executes them. The loop ends when an END-signal is send to the server so that it can continue executing.
+
+![](https://github.com/justayak/biotracker_bachelorarbeit/blob/master/img/zmq_signalloop.png?raw=true)
 
 ### File definition
 The various zmq clients are exposed to the BioTracker with a simple text file with following structure:
