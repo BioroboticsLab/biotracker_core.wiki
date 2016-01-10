@@ -76,6 +76,7 @@ This is necessary as the *TrackingAlgorithm* provides some *signales* that execu
 
 | id | Name | Parameters | Example|
 |----|------|------------|------------|
+| 99  |STOP_LISTENING| 99  | "99" |
 | 0  |notifyGUI|0,text,msgtype|"0,HelloWorld,0"|
 | 1  |update | 1 | "1"|
 | 2  |forceTracking| 2 | "2" |
