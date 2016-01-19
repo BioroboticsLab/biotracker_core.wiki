@@ -26,6 +26,8 @@ The client does not expect the states in any explicit order; however, certain lo
 
 To manage signals (e.g. for using as a progress bar) during client execution the BioTracker runs a loop that reads all signals and directly executes them. The loop ends when an END-signal is send to the server so that it can continue executing.
 
+![](https://github.com/justayak/biotracker_bachelorarbeit/blob/master/img/zmq_event_listening.png?raw=true)
+
 ![](https://github.com/justayak/biotracker_bachelorarbeit/blob/master/img/zmq_signalloop.png?raw=true)
 
 ### File definition
