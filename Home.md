@@ -1,7 +1,3 @@
-Welcome to the biotracker core wiki! Here you will find additional development information as well as in-depth documentation
+Welcome to the BioTracker 3 core wiki! Here you will find additional development information as well as in-depth documentation
 
-
-
-[Documentation](Documentation)
-
-[Development](Development)
+On the right you can navigate through the wiki-sites
